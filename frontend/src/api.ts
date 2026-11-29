@@ -15,14 +15,14 @@ export type ReviewResult = {
 
 export type CreateExpressionInput = {
     text: string
-    definition?: string
+    definition: string
     example?: string
 }
 
 export type Expression = {
     id: number
     text: string
-    definition?: string | null
+    definition: string
     example?: string | null
 }
 

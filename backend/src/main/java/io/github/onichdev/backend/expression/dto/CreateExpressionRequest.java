@@ -5,6 +5,6 @@ import jakarta.validation.constraints.Size;
 
 public record CreateExpressionRequest(
     @NotBlank @Size(max = 500) String text,
-    String definition,
-    String example
+    @NotBlank @Size(max = 1000) String definition,
+    @Size(max = 1000) String example
 ) {}

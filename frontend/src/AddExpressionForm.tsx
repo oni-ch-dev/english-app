@@ -15,7 +15,7 @@ export function AddExpressionForm() {
         try {
             const created = await api.createExpression({
                 text: text.trim(),
-                definition: definition.trim() || undefined,
+                definition: definition.trim(),
                 example: example.trim() || undefined,
             })
             setMessage(`Saved: ${created.text}`)
@@ -42,13 +42,15 @@ export function AddExpressionForm() {
             </label>
             <label>
                 Definition
-                <textarea value={definition} onChange={(e) => setDefinition(e.target.value)} />
+                <textarea value={definition} onChange={(e) => setDefinition(e.target.value)} required maxLength={1000} />
             </label>
             <label>
                 Example
-                <textarea value={example} onChange={(e) => setExample(e.target.value)} />
+                <textarea value={example} onChange={(e) => setExample(e.target.value)} maxLength={1000} />
             </label>
-            <button type="submit" disabled={submitting || !text.trim()}>Add</button>
+            <button type="submit" disabled={submitting || !text.trim() || !definition.trim()}>
+                Add
+            </button>
             {message && <p>{message}</p>}
         </form>
     )

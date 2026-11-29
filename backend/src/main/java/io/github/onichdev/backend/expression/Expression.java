@@ -22,7 +22,7 @@ public class Expression {
     @Column(nullable = false, length = 500)
     private String text;
 
-    @Column(columnDefinition = "text")
+    @Column(nullable = false, columnDefinition = "text")
     private String definition;
 
     @Column(columnDefinition = "text")
